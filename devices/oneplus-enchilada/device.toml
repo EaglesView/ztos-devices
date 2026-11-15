@@ -1,0 +1,55 @@
+[device]
+codename = "oneplus-enchilada"
+name = "OnePlus 6"
+arch = "aarch64"
+status = "untested"
+origin = "pmos"
+
+[source.pmos]
+pmaports_commit = "0de6563605e3023fe9162fbde991937b21227fc0"
+device_pkg = "device-oneplus-enchilada"
+kernel_pkg = "linux-postmarketos-qcom-sdm845"
+firmware_pkgs = ["firmware-oneplus-sdm845"]
+category = "community"
+
+[kernel]
+mainline = true
+version = "7.1_rc1"
+artifacts_sha256 = "5f34d67d8fa1d12520872636a5750e05d53069007cbd627160a5a6208219c4d7"
+soc = "sdm845"
+gpu_driver = "freedreno"
+
+[boot]
+flash_method = "fastboot"
+bootimg_header_version = 0
+kernel_offset = "0x00008000"
+ramdisk_offset = "0x01000000"
+tags_offset = "0x00000100"
+base = "0x00000000"
+second_offset = "0x00f00000"
+pagesize = 4096
+dtb = "qcom/sdm845-oneplus-enchilada"
+cmdline = "console=ttyMSM0,115200"
+append_dtb = true
+qcdt = false
+sparse = true
+rootfs_target = "userdata"
+defaulted = ["bootimg_header_version"]
+
+[userspace]
+daemons = ["rmtfs", "tqftpserv", "bluetooth", "ModemManager"]
+build = ["rmtfs", "tqftpserv", "bootmac"]
+
+[ztmetro]
+scale = 2.5
+vibrator = "auto"
+rotation = 0
+
+[android]
+binder = "none"
+gralloc = "gbm"
+
+[verified]
+date = ""
+by = ""
+checklist = {}
