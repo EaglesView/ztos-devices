@@ -1,0 +1,22 @@
+[Unit]
+Description=OnePlus 6 sensor DSP file service
+After=tqftpserv.service
+
+[Service]
+Type=simple
+# FastRPC can appear after userspace starts. Retry with a fresh device policy.
+ExecStartPre=/usr/bin/test -c /dev/fastrpc-sdsp
+ExecStart=/usr/bin/hexagonrpcd -d sdsp -f /dev/fastrpc-sdsp -s -R /usr/share/qcom/sdm845/OnePlus/oneplus6
+Restart=on-failure
+RestartSec=10s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+DevicePolicy=closed
+DeviceAllow=/dev/fastrpc-sdsp rw
+ReadWritePaths=/usr/share/qcom/sdm845/OnePlus/oneplus6/sensors
+
+[Install]
+WantedBy=multi-user.target

@@ -73,11 +73,13 @@ append_dtb = true
 qcdt = false
 sparse = true
 rootfs_target = "userdata"       # partition the root filesystem image goes to
+erase = ["dtbo"]                 # optional, fastboot only: partitions emptied before flashing
 defaulted = ["bootimg_header_version"]   # fields mkbootimg's defaults filled in: check them
 # heimdall phones also have heimdall_partition_kernel and heimdall_partition_initfs
 
 [userspace]
 daemons = ["rmtfs", "pd-mapper", "tqftpserv"]   # systemd units to enable
+build = ["rmtfs", "tqftpserv"]   # optional: what Arch Linux ARM lacks, built by ztConflo
 
 [ztmetro]
 scale = 2.5

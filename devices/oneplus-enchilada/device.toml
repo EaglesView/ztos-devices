@@ -34,11 +34,12 @@ append_dtb = true
 qcdt = false
 sparse = true
 rootfs_target = "userdata"
+erase = ["dtbo"]
 defaulted = ["bootimg_header_version"]
 
 [userspace]
-daemons = ["rmtfs", "tqftpserv", "bluetooth", "ModemManager"]
-build = ["rmtfs", "tqftpserv", "bootmac"]
+daemons = ["rmtfs", "tqftpserv", "bluetooth", "ModemManager", "ztos-sdsp"]
+build = ["rmtfs", "tqftpserv", "bootmac", "hexagonrpc"]
 
 [ztmetro]
 scale = 2.5
